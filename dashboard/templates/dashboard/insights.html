@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights | BeautyPulse</title>
+    <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+</head>
+<body>
+<nav class="navbar">
+    <h2>BeautyPulse</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/brands/">Brands</a>
+        <a href="/products/">Products</a>
+        <a href="/insights/">Insights</a>
+    </div>
+</nav>
+
+<main class="container">
+    <section class="section">
+        <h1>BeautyPulse Insights</h1>
+        <p>Understand customer satisfaction and beauty product performance through data.</p>
+    </section>
+    <section class="stats-grid">
+
+    <div class="stat-card">
+        <h3>Total Reviews</h3>
+        <h2>{{ total_reviews }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Average Rating</h3>
+        <h2>{{ average_rating|floatformat:2 }} / 5</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Positive Reviews</h3>
+        <h2>{{ positive_reviews }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Negative Reviews</h3>
+        <h2>{{ negative_reviews }}</h2>
+    </div>
+
+</section>
+<section class="section">
+    <h2>Customer Rating Distribution</h2>
+    <p>Understand how customers rate beauty products.</p>
+
+    <div class="rating-chart">
+        {% for item in rating_distribution %}
+            <div class="rating-row">
+                <div class="rating-label">
+                    <span>{{ item.rating }} Star</span>
+                    <strong>{{ item.total }}</strong>
+                </div>
+
+                <progress
+                    value="{{ item.total }}"
+                    max="{{ total_reviews }}">
+                </progress>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+<section class="section">
+    <h2>Top Performing Brands</h2>
+    <p>Brands ranked by average customer rating.</p>
+
+    <div class="brand-grid">
+        {% for brand in top_brands %}
+            <div class="brand-card">
+                <h3>{{ brand.product__brand__brand_name }}</h3>
+                <p>Average Rating: {{ brand.average_rating|floatformat:2 }} / 5</p>
+                <p>Total Reviews: {{ brand.total_reviews }}</p>
+            </div>
+        {% empty %}
+            <p>No brand data available.</p>
+        {% endfor %}
+    </div>
+</section>
+</main>
+
+</body>
+</html>

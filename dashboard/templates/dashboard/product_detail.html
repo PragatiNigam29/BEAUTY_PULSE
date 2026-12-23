@@ -1,0 +1,71 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.product_name }} | BeautyPulse</title>
+    <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>BeautyPulse</h2>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'brands' %}">Brands</a>
+    </nav>
+</header>
+
+<section class="section">
+
+    <p>
+        <a href="{% url 'brand_detail' product.brand.id %}">
+            ← Back to {{ product.brand.brand_name }}
+        </a>
+    </p>
+
+    <div class="product-detail">
+        <h1>{{ product.product_name }}</h1>
+        <h3>{{ product.brand.brand_name }}</h3>
+
+        <p>Rating: {{ product.rating|default:"Not available" }} / 5</p>
+        <p>Price: ${{ product.price_usd|default:"Not available" }}</p>
+        <p>Listed Reviews: {{ product.total_reviews }}</p>
+<p>Available Customer Reviews: {{ total_reviews }}</p>
+        <p>Category: {{ product.primary_category|default:"Not available" }}</p>
+
+        {% if product.ingredients %}
+            <h3>Ingredients</h3>
+            <p>{{ product.ingredients }}</p>
+        {% endif %}
+    </div>
+
+    <h2>Customer Reviews</h2>
+
+    <div class="review-list">
+        {% for review in reviews %}
+            <div class="review-card">
+                <h3>Rating: {{ review.rating }}/5</h3>
+
+                {% if review.review_title %}
+                    <h4>{{ review.review_title }}</h4>
+                {% endif %}
+
+                <p>{{ review.review_text|default:"No written review available." }}</p>
+
+                <small>
+                    Submitted: {{ review.submission_time|default:"Date unavailable" }}
+                </small>
+            </div>
+        {% empty %}
+            <p>No customer reviews available for this product.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+</body>
+</html>

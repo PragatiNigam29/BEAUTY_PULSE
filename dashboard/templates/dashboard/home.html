@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyPulse | Beauty Intelligence</title>
+    {% load static %}
+<link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>BeautyPulse</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="{% url 'brands' %}">Brands</a>
+            <a href="{% url 'products' %}">Products</a>
+            <a href="{% url 'insights' %}">Insights</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <p>BEAUTY PRODUCT & CUSTOMER INTELLIGENCE</p>
+            <h2>Discover brands.<br>Understand customers.<br>Explore insights.</h2>
+            <p>
+                Explore beauty products, customer reviews and brand
+                performance through meaningful data.
+            </p>
+            <div class="hero-buttons">
+    <a href="{% url 'brands' %}" class="btn-primary">Explore Brands</a>
+    <a href="#insights" class="btn-secondary">View Insights</a>
+</div>
+        </section>
+
+        <section>
+            <h2>BeautyPulse at a glance</h2>
+
+            <div>
+                <h3>Total Brands</h3>
+                <p>{{ total_brands }}</p>
+            </div>
+
+            <div>
+                <h3>Total Products</h3>
+                <p>{{ total_products }}</p>
+            </div>
+
+            <div>
+                <h3>Total Reviews</h3>
+                <p>{{ total_reviews }}</p>
+            </div>
+
+            <div>
+                <h3>Average Rating</h3>
+                <p>{{ average_rating|floatformat:2 }}</p>
+            </div>
+        </section>
+
+<section id="brands" class="brands-section">
+    <div class="section-heading">
+        <p>EXPLORE THE BEAUTY WORLD</p>
+        <h2>Featured Brands</h2>
+        <span>Discover brands and explore their beauty products.</span>
+
+
+
+    </div>
+
+    <div class="brand-grid">
+        {% for brand in featured_brands %}
+        <div class="brand-card">
+            <div class="brand-icon">✦</div>
+            <h3>{{ brand.brand_name }}</h3>
+            <p>Explore beauty products</p>
+        </div>
+        {% empty %}
+        <p>No brands available yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="products" class="products-section">
+
+    <div class="section-heading">
+        <p>FIND YOUR NEXT FAVOURITE</p>
+        <h2>Top Rated Products</h2>
+        <span>Explore popular beauty products from our database.</span>
+    </div>
+
+    <div class="product-grid">
+        {% for product in featured_products %}
+        <div class="product-card">
+            <div class="product-icon">✧</div>
+            <h3>{{ product.product_name }}</h3>
+            <p>{{ product.brand.brand_name }}</p>
+            <div class="product-details">
+                <span>★ {{ product.rating|floatformat:2 }}</span>
+                <span>${{ product.price_usd|floatformat:2 }}</span>
+            </div>
+        </div>
+        {% empty %}
+        <p>No products available yet.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+<section id="insights" class="insights-section">
+
+    <div class="section-heading">
+        <p>DATA THAT TELLS A STORY</p>
+        <h2>Beauty Market Insights</h2>
+        <span>Understand customer experiences through real review data.</span>
+    </div>
+
+    <div class="insight-content">
+        <div class="insight-card">
+            <h3>Customer Feedback</h3>
+            <p>Explore over one million customer reviews to understand beauty preferences and experiences.</p>
+        </div>
+
+        <div class="insight-card">
+            <h3>Brand Intelligence</h3>
+            <p>Discover beauty brands and compare their products using customer ratings.</p>
+        </div>
+
+        <div class="insight-card">
+            <h3>Product Performance</h3>
+            <p>Explore product ratings and prices to understand customer satisfaction.</p>
+        </div>
+    </div>
+
+</section>
+
+
+
+
+    </main>
+
+    <footer>
+        <p>BeautyPulse © 2026 | Discover. Analyze. Understand.</p>
+    </footer>
+
+</body>
+</html>

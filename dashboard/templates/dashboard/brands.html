@@ -1,0 +1,61 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyPulse | Explore Brands</title>
+    <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>BeautyPulse</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/brands/">Brands</a>
+    </nav>
+</header>
+
+<main>
+    <section class="brands-section">
+        <div class="section-heading">
+            <p>DISCOVER BEAUTY</p>
+            <h2>Explore All Brands</h2>
+            <span>Discover all beauty brands available on BeautyPulse.</span>
+            <form method="GET" class="brand-search">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search beauty brands..."
+        value="{{ search_query }}"
+    >
+    <button type="submit">Search</button>
+</form>
+
+<p class="results-count">
+    {{ all_brands|length }} brands found
+</p>
+        </div>
+
+        <div class="brand-grid">
+            {% for brand in all_brands %}
+            <a href="{% url 'brand_detail' brand.id %}" class="brand-card">
+                <div class="brand-icon">✦</div>
+                <h3>{{ brand.brand_name }}</h3>
+                <p>Explore beauty products</p>
+            </a>
+            {% empty %}
+            <p>No brands available.</p>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>BeautyPulse © 2026 | Discover. Analyze. Understand.</p>
+</footer>
+
+</body>
+</html>

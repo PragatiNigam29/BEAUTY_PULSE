@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | BeautyPulse</title>
+    <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+</head>
+<body>
+<nav class="navbar">
+    <h2>BeautyPulse</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/brands/">Brands</a>
+        <a href="/products/">Products</a>
+    </div>
+</nav>
+
+<main class="container">
+    <section class="section">
+        <h1>Explore Beauty Products</h1>
+        <p>Discover products across brands and categories.</p>
+    </section>
+    <form method="GET" class="brand-search">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search products..."
+        value="{{ search_query }}"
+    >
+
+    <select name="brand">
+        <option value="">All Brands</option>
+        {% for brand in all_brands %}
+            <option value="{{ brand.id }}"
+                {% if selected_brand == brand.id|stringformat:"s" %}selected{% endif %}>
+                {{ brand.brand_name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <select name="category">
+        <option value="">All Categories</option>
+        {% for category in all_categories %}
+            <option value="{{ category }}"
+                {% if selected_category == category %}selected{% endif %}>
+                {{ category }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Apply Filters</button>
+</form>
+<section class="section">
+    <h2>All Products</h2>
+
+    <p class="results-count">
+        Showing {{ all_products|length }} products
+    </p>
+
+    <div class="brand-grid">
+        {% for product in all_products %}
+            <a href="{% url 'product_detail' product.id %}" class="brand-card">
+                <h3>{{ product.product_name }}</h3>
+                <p>{{ product.brand.brand_name }}</p>
+                <p>Rating: {{ product.rating|default:"Not available" }}</p>
+                <p>Price: ${{ product.price_usd|default:"Not available" }}</p>
+            </a>
+        {% empty %}
+            <p>No products found. Try changing your search or filters.</p>
+        {% endfor %}
+    </div>
+</section>
+</main>
+
+</body>
+</html>

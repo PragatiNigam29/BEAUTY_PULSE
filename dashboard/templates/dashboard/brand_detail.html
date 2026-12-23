@@ -1,0 +1,52 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ brand.brand_name }} | BeautyPulse</title>
+    <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>BeautyPulse</h2>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'brands' %}">Brands</a>
+    </nav>
+</header>
+
+<section class="section">
+    <h1>{{ brand.brand_name }}</h1>
+    <p>Explore products from this beauty brand.</p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h2>{{ total_products }}</h2>
+            <p>Total Products</p>
+        </div>
+    </div>
+
+    <h2>Products by {{ brand.brand_name }}</h2>
+
+    <div class="product-grid">
+        {% for product in products %}
+            <a href="{% url 'product_detail' product.id %}" class="product-card">
+                <h3>{{ product.product_name }}</h3>
+                <p>Rating: {{ product.rating|default:"Not available" }}</p>
+                <p>Reviews: {{ product.total_reviews }}</p>
+                <p>Price: ${{ product.price_usd|default:"Not available" }}</p>
+                <p>{{ product.primary_category }}</p>
+            </a>
+        {% empty %}
+            <p>No products found for this brand.</p>
+        {% endfor %}
+    </div>
+</section>
+
+</body>
+</html>
+```
